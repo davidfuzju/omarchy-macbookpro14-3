@@ -9,6 +9,10 @@ Type=oneshot
 RemainAfterExit=yes
 # Do not force PCM or analog-surround-40 to 100%. Omarchy volume keys
 # (Touch Bar) resolve through cs8409_speakers to that physical sink.
+# WirePlumber is active before it picks a default source, which resolves to
+# -1 for ~1.5 s. Wait for it; wpctl get-volume exits 0 in that window, so
+# probe with inspect.
+ExecStartPre=/bin/sh -c 'for i in $(seq 50); do wpctl inspect @DEFAULT_AUDIO_SOURCE@ >/dev/null 2>&1 && exit 0; sleep 0.2; done; exit 1'
 ExecStart=/usr/bin/amixer -q -c PCH set "Internal Mic" cap unmute 100%
 ExecStart=/usr/bin/amixer -q -c PCH set "Internal Mic Boost" 100%
 ExecStart=/usr/bin/wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0
