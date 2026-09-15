@@ -136,11 +136,25 @@ Picker name/icon: firmware reads `.disk_label` / `.disk_label_2x` (Apple CLUT bi
 
 ### Dual boot layout
 
+Partition numbers differ per machine; `OMARCHY_EFI` is always the ESP mounted at `/boot` (where `BOOTX64.EFI` and the picker files go). Check with `lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS`.
+
+Original 1 TB unit (macOS + Omarchy):
+
 ```
 nvme0n1p1  300M  vfat EFI          Apple ESP (T1 firmware) — do not format
 nvme0n1p2  698G  apfs              macOS, mounted /mnt/macos
 nvme0n1p3    2G  vfat OMARCHY_EFI  /boot
 nvme0n1p4  231G  LUKS/btrfs        Omarchy
+```
+
+Dozzla, 500 GB unit (macOS + Boot Camp + Omarchy):
+
+```
+nvme0n1p1  300M  vfat EFI          Apple ESP (T1 firmware) — do not format
+nvme0n1p2  107G  apfs              macOS (not mounted)
+nvme0n1p3  120G  ntfs BOOTCAMP     Windows
+nvme0n1p4    2G  vfat OMARCHY_EFI  /boot
+nvme0n1p5  236G  LUKS/btrfs        Omarchy (OMARCHY_ROOT)
 ```
 
 ---
