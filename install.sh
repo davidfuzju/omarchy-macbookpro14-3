@@ -89,6 +89,12 @@ install_boot() {
 		mkdir -p /boot/EFI/BOOT
 		cp -f /boot/EFI/limine/limine_x64.efi /boot/EFI/BOOT/BOOTX64.EFI
 		echo "    BOOTX64.EFI installed for Option-key picker"
+		# Apple picker name + icon (default is "EFI Boot" + disk icon)
+		install -m644 "$ROOT/boot/picker/disk_label" /boot/EFI/BOOT/.disk_label
+		install -m644 "$ROOT/boot/picker/disk_label_2x" /boot/EFI/BOOT/.disk_label_2x
+		install -m644 "$ROOT/boot/picker/contentDetails" /boot/EFI/BOOT/.contentDetails
+		install -m644 "$ROOT/boot/picker/VolumeIcon.icns" /boot/.VolumeIcon.icns
+		echo "    picker label \"Omarchy\" + icon installed"
 	else
 		echo "    limine_x64.efi not found; skip BOOTX64" >&2
 	fi

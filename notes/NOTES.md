@@ -132,6 +132,8 @@ Omarchy unit had `0000\:02\:00.0`; systemd logged `Ignoring unknown escape seque
 
 `limine_x64.efi` copied to `/boot/EFI/BOOT/BOOTX64.EFI` with **no** `limine.conf` beside it. Confirm by holding Option. Needs a reboot to see the picker.
 
+Picker name/icon: firmware reads `.disk_label` / `.disk_label_2x` (Apple CLUT bitmap, not PNG) and `.contentDetails` beside `BOOTX64.EFI`, and `.VolumeIcon.icns` at the ESP root. Without them it shows "EFI Boot" + a generic disk. Prebuilt in `boot/picker/`; regenerate on macOS with `scripts/make-boot-picker.sh` (`bless --label` on a scratch HFS+ image, `iconutil` for the icon). Firmware may cache the old icon: reboot twice or reset NVRAM.
+
 ### Dual boot layout
 
 ```
