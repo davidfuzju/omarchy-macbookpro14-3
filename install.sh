@@ -54,13 +54,16 @@ install_keyd() {
 install_ibridge() {
 	echo "==> appleibridge DKMS (late load only)"
 	pacman -S --noconfirm --needed dkms linux-headers
+	# Drop any prior registration (added / built / installed) so re-runs and
+	# half-finished earlier runs don't trip "DKMS tree already contains".
+	if [ -n "$(dkms status -m appleibridge -v 0.1 2>/dev/null)" ]; then
+		dkms remove -m appleibridge -v 0.1 --all || true
+	fi
+	rm -rf /var/lib/dkms/appleibridge/0.1
 	rm -rf /usr/src/appleibridge-0.1
 	mkdir -p /usr/src/appleibridge-0.1
 	cp "$ROOT"/drivers/appleibridge/{apple-ib-als.c,apple-ib-tb.c,apple-ibridge.c,apple-ibridge.h,Makefile,dkms.conf} \
 		/usr/src/appleibridge-0.1/
-	if dkms status appleibridge/0.1 2>/dev/null | grep -q installed; then
-		dkms remove -m appleibridge -v 0.1 --all || true
-	fi
 	dkms add -m appleibridge -v 0.1
 	dkms build -m appleibridge -v 0.1 -k "$KVER"
 	dkms install -m appleibridge -v 0.1 -k "$KVER"
