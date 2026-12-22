@@ -3,6 +3,8 @@
 # Downloads ~150 MB of kernel source. Mic ships muted.
 set -euo pipefail
 pacman -S --noconfirm --needed base-devel git wget dkms linux-headers
+# Explicit: a dependency-only dkms is an orphan, and `omarchy update` removes orphans.
+pacman -D --asexplicit dkms
 src=/usr/local/src/snd_hda_macbookpro
 if [ ! -d "$src/.git" ]; then
   git clone https://github.com/davidjo/snd_hda_macbookpro.git "$src"

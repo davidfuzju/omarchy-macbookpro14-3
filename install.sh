@@ -54,6 +54,8 @@ install_keyd() {
 install_ibridge() {
 	echo "==> appleibridge DKMS (late load only)"
 	pacman -S --noconfirm --needed dkms linux-headers
+	# Explicit: a dependency-only dkms is an orphan, and `omarchy update` removes orphans.
+	pacman -D --asexplicit dkms
 	# Drop any prior registration (added / built / installed) so re-runs and
 	# half-finished earlier runs don't trip "DKMS tree already contains".
 	if [ -n "$(dkms status -m appleibridge -v 0.1 2>/dev/null)" ]; then
