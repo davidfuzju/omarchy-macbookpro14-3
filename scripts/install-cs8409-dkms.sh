@@ -7,6 +7,10 @@ src=/usr/local/src/snd_hda_macbookpro
 if [ ! -d "$src/.git" ]; then
   git clone https://github.com/davidjo/snd_hda_macbookpro.git "$src"
 fi
+# Kernel 7.3 made codec->jacktbl a linked list; upstream has not caught up yet.
+if ! grep -q cs8409_for_each_jack "$src/patch_cirrus/cirrus_apple.h"; then
+  git -C "$src" apply "$(cd "$(dirname "$0")" && pwd)/cs8409-kernel-7.3.patch"
+fi
 # davidjo's installer resolves dkms.sh relative to the working directory, so it
 # has to run from inside its own tree. Subshell keeps the caller's cwd intact.
 ( cd "$src" && ./install.cirrus.driver.sh -i )
